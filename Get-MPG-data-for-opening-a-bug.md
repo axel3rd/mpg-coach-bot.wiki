@@ -1,5 +1,3 @@
-# Get MPG data for opening a bug
-
 Some bugs troubleshooting would require MPG data ; the content of HTTP requests received (`GET` requests) or sent (`POST` requests) from/to MPG website:
 
 * home : `GET /user/dashboard`
