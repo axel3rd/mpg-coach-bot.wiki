@@ -10,8 +10,7 @@ export LOGIN=firstName.lastName@youremail.com
 export PASSWORD=yourMpgPassword
 
 # Sign in on MPG on get authentication token
-TOKEN=$(curl --silent --request POST --header "Content-Type: application/json" --data '{"login":"'"$LOGIN"'","password":"'"$PASSWORD"'","language":"fr-FR"}' https://api.mpg.football/user/sign-in | jq --raw-
-output '.token')
+TOKEN=$(curl --silent --request POST --header "Content-Type: application/json" --data '{"login":"'"$LOGIN"'","password":"'"$PASSWORD"'","language":"fr-FR"}' https://api.mpg.football/user/sign-in | jq --raw-output '.token')
 
 # Creating headers file for following requests
 echo -e "Content-Type: application/json\nAuthorization: $TOKEN" > mpg.headers
