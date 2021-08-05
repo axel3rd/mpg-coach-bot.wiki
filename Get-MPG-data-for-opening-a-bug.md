@@ -15,9 +15,9 @@ TOKEN=$(curl --silent --request POST --header "Content-Type: application/json" -
 # Creating headers file for following requests
 echo -e "Content-Type: application/json\nAuthorization: $TOKEN" > /tmp/mpg.headers
 
-# Get some endpoints
-curl --silent --request GET --header @/tmp/mpg.headers https://api.mpg.football/dashboard/leagues
-curl --silent --request GET --header @/tmp/mpg.headers https://api.mpg.football/division/[divisionId from '/dashboard/leagues' starting with 'mpg_division_']/coach
+# Get some endpoints and display them human readable
+curl --silent --request GET --header @/tmp/mpg.headers https://api.mpg.football/dashboard/leagues | jq .
+curl --silent --request GET --header @/tmp/mpg.headers https://api.mpg.football/division/[divisionId from '/dashboard/leagues' starting with 'mpg_division_']/coach | jq .
 ```
 
 ## Capture API SSL traffic from mobile MPG App
