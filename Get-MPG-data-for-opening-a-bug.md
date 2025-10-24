@@ -9,7 +9,7 @@ These below Linux command lines (shell: `bash`) allowing you to login on MPG API
 export LOGIN=firstName.lastName@youremail.com
 export PASSWORD=yourMpgPassword
 
-# Sign in on MPG on get authentication token
+# Sign in on MPG on get authentication token (work only with account created before February 2025)
 TOKEN=$(curl --silent --request POST --header "Content-Type: application/json" --data '{"login":"'"$LOGIN"'","password":"'"$PASSWORD"'","language":"fr-FR"}' https://api.mpg.football/user/sign-in | jq --raw-output '.token')
 
 # Creating headers file for following requests
