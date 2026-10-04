@@ -2,6 +2,8 @@ Some bugs troubleshooting would require MPG data ; the content of HTTP requests 
 
 ## Capture requests GET content with command line
 
+**Disclaimer** : Due to issue [#301](https://github.com/axel3rd/mpg-coach-bot/issues/301), the below authentication does not work anymore. Retrieve the `Authorization: Bearer [token]` after login on https://mpg.football.
+
 These below Linux command lines (shell: `bash`) allowing you to login on MPG API and request simply some endpoints (`curl` & `jq` are required).
 
 ```bash
