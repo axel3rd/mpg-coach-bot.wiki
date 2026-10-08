@@ -2,20 +2,16 @@ Some bugs troubleshooting would require MPG data ; the content of HTTP requests 
 
 ## Capture requests GET content with command line
 
-**Disclaimer** : Due to issue [#301](https://github.com/axel3rd/mpg-coach-bot/issues/301), the below authentication does not work anymore. Retrieve the `Authorization: Bearer [token]` after login on https://mpg.football.
+**Disclaimer** : Since 1 October 2026 simple login+password sign in doesn't work anymore (issue [#301](https://github.com/axel3rd/mpg-coach-bot/issues/301), openid connection required), so retrieve the `Authorization: Bearer [token]` after login on https://mpg.football and checking any https://api.mpg.football request.
 
-These below Linux command lines (shell: `bash`) allowing you to login on MPG API and request simply some endpoints (`curl` & `jq` are required).
+These below Linux command lines (shell: `bash`) allowing you to interact with MPG API and request simply some endpoints (`curl` & `jq` are required).
 
 ```bash
-# MPG credentials
-export LOGIN=firstName.lastName@youremail.com
-export PASSWORD=yourMpgPassword
-
-# Sign in on MPG on get authentication token (work only with account created before February 2025)
-TOKEN=$(curl --silent --request POST --header "Content-Type: application/json" --data '{"login":"'"$LOGIN"'","password":"'"$PASSWORD"'","language":"fr-FR"}' https://api.mpg.football/user/sign-in | jq --raw-output '.token')
+# MPG Bearer token
+export TOKEN=abc....xyz
 
 # Creating headers file for following requests
-echo -e "Content-Type: application/json\nAuthorization: $TOKEN" > /tmp/mpg.headers
+echo -e "Content-Type: application/json\nAuthorization: Bearer $TOKEN" > /tmp/mpg.headers
 
 # Get some endpoints and display them human readable
 curl --silent --request GET --header @/tmp/mpg.headers https://api.mpg.football/dashboard/leagues | jq .
